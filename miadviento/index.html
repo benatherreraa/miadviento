@@ -96,9 +96,8 @@ try{D=Object.assign(D,JSON.parse($("#gd").textContent))}catch(e){}
 try{name=localStorage.getItem("n")||"";done=JSON.parse(localStorage.getItem("o")||"[]")}catch(e){}
 const who=()=>D.n||name;
 const save=()=>{try{if(!test)localStorage.setItem("o",JSON.stringify(done))}catch(e){}};
-const un=d=>test||Date.now()>=(d===1
- ?new Date(2026,10,30,23,0,0).getTime()
- :new Date(2026,11,d).getTime());const cols=["#ff3b4e","#ffd23f","#3bff9d","#4aa8ff","#fff0c0"];
+const un=d=>test||Date.now()>=(d==1?new Date(2026,10,30,23,5):new Date(2026,11,d)).getTime();
+const cols=["#ff3b4e","#ffd23f","#3bff9d","#4aa8ff","#fff0c0"];
 $("#li").innerHTML=Array.from({length:Math.floor(innerWidth/30)},(_,i)=>`<i style="--c:${cols[i%5]};animation-delay:${(i%7)*.2}s"></i>`).join("");
 const gr=$("#grid");
 P.forEach((d,i)=>{const r=Math.floor(i/4),c=i%4,k=document.createElement("div");
